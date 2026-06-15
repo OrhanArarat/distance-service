@@ -1,0 +1,40 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: distance-service
+
+  data:
+    mongodb:
+      database: distance_db
+      uri: mongodb://localhost:27017/?authSource=admin
+    couchbase:
+      bucket-name: ${COUCHBASE_BUCKET:courier_tracking}
+      auto-index: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: distance-service-group
+      auto-offset-reset: latest
+
+  couchbase:
+    connection-string: ${COUCHBASE_HOST:localhost}
+    username: ${COUCHBASE_USER:admin}
+    password: ${COUCHBASE_PASSWORD:password123}
+
+kafka:
+  topics:
+    location-events: courier.location.events
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.orhanararat: DEBUG
+    org.springframework.kafka: WARN
